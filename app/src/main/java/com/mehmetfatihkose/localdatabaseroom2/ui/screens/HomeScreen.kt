@@ -9,23 +9,31 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
+/**
+ * Ana sayfa ekranı
+ * Kullanıcıyı karşılayan hoşgeldin mesajı gösterir
+ * Uygulamanın özelliklerini listeler
+ */
 @Composable
 fun HomeScreen() {
+    // Dikey sıralanmış layout - ortalanmış
     Column(
         modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+            .fillMaxSize() // Tüm ekranı kapla
+            .padding(16.dp), // Kenarlardan 16dp boşluk
+        horizontalAlignment = Alignment.CenterHorizontally, // Yatay olarak ortala
+        verticalArrangement = Arrangement.Center // Dikey olarak ortala
     ) {
+        // Ana başlık
         Text(
             text = "Room Database Demo",
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold
         )
         
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(16.dp)) // Boşluk
         
+        // Açıklama metni
         Text(
             text = "Bu uygulama Room Database ile online ve offline veri yönetimini gösterir.",
             fontSize = 16.sp
@@ -33,22 +41,25 @@ fun HomeScreen() {
         
         Spacer(modifier = Modifier.height(32.dp))
         
+        // Özellikler kartı
         Card(
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth() // Tüm genişliği kapla
         ) {
             Column(
-                modifier = Modifier.padding(16.dp)
+                modifier = Modifier.padding(16.dp) // İç boşluk
             ) {
+                // Özellikler başlığı
                 Text(
                     text = "Özellikler:",
                     fontWeight = FontWeight.Bold,
                     fontSize = 18.sp
                 )
-                Spacer(modifier = Modifier.height(8.dp))
-                Text("• Online veri çekme")
-                Text("• Offline veri saklama")
-                Text("• Arka plan senkronizasyonu")
-                Text("• Veri yönetimi")
+                Spacer(modifier = Modifier.height(8.dp)) // Küçük boşluk
+                // Özellik listesi
+                Text("• Online veri çekme") // İnternetten veri alma
+                Text("• Offline veri saklama") // Yerel veritabanında saklama
+                Text("• Arka plan senkronizasyonu") // Otomatik eşleştirme
+                Text("• Veri yönetimi") // CRUD işlemleri
             }
         }
     }

@@ -9,12 +9,16 @@ import androidx.compose.ui.unit.dp
 import java.text.SimpleDateFormat
 import java.util.*
 
+/**
+ * Senkronizasyon durum çubuğu bileşeni
+ * Son senkronizasyon zamanını gösterir ve senkronizasyon butonları sağlar
+ */
 @Composable
 fun SyncStatusBar(
-    lastSyncTime: Long?,
-    isLoading: Boolean,
-    onSyncClick: () -> Unit,
-    onClearCacheClick: () -> Unit,
+    lastSyncTime: Long?, // Son senkronizasyon zamanı
+    isLoading: Boolean, // Yükleme durumu
+    onSyncClick: () -> Unit, // Senkronize et butonu callback
+    onClearCacheClick: () -> Unit, // Önbellek temizle butonu callback
     modifier: Modifier = Modifier
 ) {
     Card(

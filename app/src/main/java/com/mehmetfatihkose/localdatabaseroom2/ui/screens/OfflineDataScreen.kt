@@ -10,17 +10,23 @@ import com.mehmetfatihkose.localdatabaseroom2.ui.components.SyncStatusBar
 import com.mehmetfatihkose.localdatabaseroom2.ui.components.UserList
 import com.mehmetfatihkose.localdatabaseroom2.viewmodel.OfflineDataViewModel
 
+/**
+ * Yerel veriler ekranı
+ * Telefonda saklanan kullanıcı verilerini gösterir
+ * Senkronizasyon ve önbellek yönetimi yapar
+ */
 @Composable
 fun OfflineDataScreen(
     modifier: Modifier = Modifier
 ) {
+    // Yerel veritabanında saklanan sahte kullanıcı verileri
     val users = listOf(
         mapOf("name" to "Ali Veli", "email" to "ali@example.com", "age" to 28),
         mapOf("name" to "Ayşe Fatma", "email" to "ayse@example.com", "age" to 32)
     )
-    val isLoading = false
-    val errorMessage: String? = null
-    val lastSyncTime = System.currentTimeMillis()
+    val isLoading = false // Yükleme durumu
+    val errorMessage: String? = null // Hata mesajı
+    val lastSyncTime = System.currentTimeMillis() // Son senkronizasyon zamanı
 
     Column(
         modifier = modifier
@@ -37,10 +43,10 @@ fun OfflineDataScreen(
             lastSyncTime = lastSyncTime,
             isLoading = isLoading,
             onSyncClick = { 
-                // Senkronizasyon simülasyonu
+                // Senkronizasyon simülasyonu - Çevrimiçi verilerle eşleştir
             },
             onClearCacheClick = { 
-                // Önbellek temizleme simülasyonu
+                // Önbellek temizleme simülasyonu - Yerel verileri sil
             },
             modifier = Modifier.padding(bottom = 16.dp)
         )

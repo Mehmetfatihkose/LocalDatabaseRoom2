@@ -11,11 +11,18 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.mehmetfatihkose.localdatabaseroom2.viewmodel.OnlineDataViewModel
 
+/**
+ * Profil ekranı
+ * Kullanıcı profil bilgilerini gösterir
+ * Manuel veri yükleme özelliği vardır
+ */
 @Composable
 fun ProfileScreen() {
+    // Kullanıcı listesi - başlangıçta boş
     var users by remember { mutableStateOf(emptyList<Map<String, Any>>()) }
+    // Yükleme durumu - buton basıldığında true olur
     var isLoading by remember { mutableStateOf(false) }
-    val errorMessage: String? = null
+    val errorMessage: String? = null // Hata mesajı (kullanılmıyor)
 
     Column(
         modifier = Modifier
@@ -29,13 +36,13 @@ fun ProfileScreen() {
         ) {
             Text("Çevrimiçi Kullanıcılar", style = MaterialTheme.typography.headlineSmall)
             Button(onClick = { 
-                isLoading = true
-                // Sahte yükleme simülasyonu
+                isLoading = true // Yükleme başlat
+                // Sahte yükleme simülasyonu - normalde API çağrısı yapılır
                 users = listOf(
                     mapOf("name" to "Mehmet Demir", "email" to "mehmet@ornek.com", "age" to 27),
                     mapOf("name" to "Elif Yıldız", "email" to "elif@ornek.com", "age" to 29)
                 )
-                isLoading = false
+                isLoading = false // Yükleme tamamlandı
             }) {
                 Text("Yükle")
             }
